@@ -1,26 +1,32 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Variables de color de tu diseño original */
+  --color-primary: #002266;
+  --color-accent-red: #D42026;
+  --color-background-light: #f5f6f8;
+  --color-background-dark: #0f1623;
+
+  /* Configuración de la fuente Inter */
+  --font-inter: var(--font-inter);
+  --font-oswald: var(--font-oswald);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  body {
+    /* Aplicamos el fondo y la fuente definidos en tu HTML */
+    @apply bg-background-light text-slate-900 antialiased font-sans;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  .dark body {
+    @apply bg-background-dark text-slate-100;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Clase para los botones institucionales */
+  .btn-accent {
+    @apply bg-accent-red text-white px-8 py-3 rounded-lg font-bold 
+           hover:brightness-110 transition-all shadow-lg active:scale-95;
+  }
 }
